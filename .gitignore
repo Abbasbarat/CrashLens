@@ -1,0 +1,33 @@
+# Rust / Cargo build outputs
+/target/
+/apps/desktop/src-tauri/target/
+
+# Bundled sidecar binaries built locally
+/apps/desktop/src-tauri/binaries/
+
+# Frontend dependencies & build outputs
+/apps/desktop/node_modules/
+/apps/desktop/dist/
+/apps/desktop/tsconfig.tsbuildinfo
+
+# Local release staging artifacts (upload via GitHub Releases)
+/release/
+
+# Logs, local databases, crash dumps & secrets
+*.log
+*.log.old
+*.db
+*.db-wal
+*.db-shm
+*.dmp
+.env
+.env.*
+*.key
+*.pem
+*.pfx
+*.p12
+*.snk
+
+# OS metadata
+Thumbs.db
+.DS_Store

@@ -1,0 +1,33 @@
+[workspace]
+
+[package]
+name = "crashlens-desktop-shell"
+version = "1.7.0"
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon", "image-png"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+chrono = { version = "0.4", features = ["serde"] }
+core-domain = { path = "../../../crates/core-domain" }
+platform-api = { path = "../../../crates/platform-api" }
+platform-windows = { path = "../../../crates/platform-windows" }
+rules-engine = { path = "../../../crates/rules-engine" }
+storage = { path = "../../../crates/storage" }
+ipc = { path = "../../../crates/ipc" }
+remediation = { path = "../../../crates/remediation" }
+network-doctor = { path = "../../../crates/network-doctor" }
+disk-doctor = { path = "../../../crates/disk-doctor" }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.59", features = [
+  "Win32_Foundation",
+  "Win32_Security",
+  "Win32_UI_Shell",
+  "Win32_System_Threading",
+  "Win32_System_Registry",
+] }

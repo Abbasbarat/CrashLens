@@ -1,0 +1,314 @@
+[
+  {
+    "code": "0x0000001A",
+    "code_num": 26,
+    "name": "MEMORY_MANAGEMENT",
+    "primary_category": "hardware",
+    "base_hardware_pct": 70,
+    "title": {
+      "fa": "خطای مدیریت حافظه (RAM / درایور)",
+      "en": "Memory Management Fault (RAM / Driver)"
+    },
+    "summary": {
+      "fa": "ویندوز در خواندن یا مدیریت حافظه اصلی (RAM) به ناسازگاری جدی برخورد کرد. این خطا اغلب به خرابی رم، پروفایل XMP/EXPO ناپایدار یا درایور معیوب مربوط است.",
+      "en": "Windows encountered a severe memory management inconsistency, commonly caused by defective RAM, unstable XMP/EXPO profiles, or a faulting driver."
+    },
+    "steps": {
+      "fa": [
+        "یک‌بار ابزار داخلی Windows Memory Diagnostic را اجرا کنید تا سلامت ماژول‌های رم بررسی شود.",
+        "اگر در BIOS قابلیت XMP/EXPO یا اورکلاک رم فعال است، موقتاً به سرعت پیش‌فرض برگردانید.",
+        "درایورهای چیپست و گرافیک را به آخرین نسخه پایدار به‌روز یا Roll Back کنید."
+      ],
+      "en": [
+        "Run Windows Memory Diagnostic once to check RAM modules for errors.",
+        "Temporarily disable XMP/EXPO or RAM overclocking in BIOS to test stability.",
+        "Update or roll back chipset and graphics drivers to a known stable release."
+      ]
+    }
+  },
+  {
+    "code": "0x0000003B",
+    "code_num": 59,
+    "name": "SYSTEM_SERVICE_EXCEPTION",
+    "primary_category": "driver",
+    "base_hardware_pct": 25,
+    "title": {
+      "fa": "استثنای سرویس سیستمی (اغلب درایور)",
+      "en": "System Service Exception (Often Driver)"
+    },
+    "summary": {
+      "fa": "یک درایور یا سرویس سطح هسته هنگام اجرای دستور سیستمی دچار خطا شد.",
+      "en": "A kernel-mode driver or system service triggered an unhandled exception."
+    },
+    "steps": {
+      "fa": [
+        "درایوری که درست قبل از شروع خطاها نصب یا آپدیت شده را Roll Back کنید.",
+        "نرم‌افزارهای امنیتی، Anti-Cheat یا ابزارهای تغییر RGB/فن را موقتاً برای تست غیرفعال کنید.",
+        "اگر نام ماژول در تب تخصصی مشخص است، نسخه پایدار همان درایور را نصب کنید."
+      ],
+      "en": [
+        "Roll back any driver installed or updated shortly before the crashes began.",
+        "Temporarily test without RGB, fan-tuning, or conflicting overlay/filter utilities.",
+        "Check the suspect module name in IT/Debug mode and reinstall its stable version."
+      ]
+    }
+  },
+  {
+    "code": "0x00000050",
+    "code_num": 80,
+    "name": "PAGE_FAULT_IN_NONPAGED_AREA",
+    "primary_category": "driver",
+    "base_hardware_pct": 40,
+    "title": {
+      "fa": "دسترسی نامعتبر به حافظه هسته",
+      "en": "Page Fault in Nonpaged Area"
+    },
+    "summary": {
+      "fa": "یک درایور یا برنامه به آدرس حافظه‌ای دسترسی داشت که معتبر نبود. ممکن است ناشی از درایور یا خطای RAM باشد.",
+      "en": "System code referenced invalid nonpaged memory — commonly a buggy driver, faulty RAM, or disk corruption."
+    },
+    "steps": {
+      "fa": [
+        "درایورهای جدید یا بدون امضا را از تب درایورها بررسی کنید.",
+        "تست حافظه Windows Memory Diagnostic را انجام دهید.",
+        "وضعیت SMART دیسک سیستم را در تب سخت‌افزار کنترل کنید."
+      ],
+      "en": [
+        "Inspect recently updated or unsigned drivers in the Drivers tab.",
+        "Run Windows Memory Diagnostic to rule out faulty RAM.",
+        "Check OS drive SMART health in the Hardware tab."
+      ]
+    }
+  },
+  {
+    "code": "0x0000007E",
+    "code_num": 126,
+    "name": "SYSTEM_THREAD_EXCEPTION_NOT_HANDLED",
+    "primary_category": "driver",
+    "base_hardware_pct": 25,
+    "title": {
+      "fa": "خطای کنترل‌نشده در درایور سیستم",
+      "en": "System Thread Exception Not Handled"
+    },
+    "summary": {
+      "fa": "یکی از رشته‌های اجرایی سیستم یا درایور خطایی ایجاد کرد که ویندوز نتوانست از آن عبور کند.",
+      "en": "A system thread threw an exception caught by Windows as unsafe to recover from."
+    },
+    "steps": {
+      "fa": [
+        "درایور ماژول درگیر را از سایت رسمی سازنده به‌صورت Clean Install نصب کنید.",
+        "اگر بعد از آپدیت ویندوز شروع شده، تاریخچه Windows Update را با تایم‌لاین مقایسه کنید."
+      ],
+      "en": [
+        "Clean-install the official stable driver matching the suspect module.",
+        "Compare the crash timestamp against recent Windows Updates in the timeline."
+      ]
+    }
+  },
+  {
+    "code": "0x0000009F",
+    "code_num": 159,
+    "name": "DRIVER_POWER_STATE_FAILURE",
+    "primary_category": "driver",
+    "base_hardware_pct": 20,
+    "title": {
+      "fa": "گیر کردن درایور در تغییر وضعیت برق/خواب",
+      "en": "Driver Power State Failure"
+    },
+    "summary": {
+      "fa": "یک درایور (معمولاً کارت گرافیک، وای‌فای یا USB) هنگام رفتن به حالت Sleep یا برگشت از آن پاسخ نداد.",
+      "en": "A device driver failed to transition cleanly in or out of Sleep/Hibernate power state."
+    },
+    "steps": {
+      "fa": [
+        "درایورهای گرافیک، چیپست، وای‌فای و بلوتوث را به نسخه رسمی سازنده مادربرد/لپ‌تاپ به‌روز کنید.",
+        "اگر مشکل فقط موقع بیدار شدن از Sleep است، موقتاً دستگاه‌های USB غیرضروری را جدا و تست کنید."
+      ],
+      "en": [
+        "Update graphics, chipset, Wi-Fi, and Bluetooth drivers from the OEM vendor.",
+        "If it only occurs around Sleep/Wake, unplug non-essential USB hubs to isolate the device."
+      ]
+    }
+  },
+  {
+    "code": "0x000000D1",
+    "code_num": 209,
+    "name": "DRIVER_IRQL_NOT_LESS_OR_EQUAL",
+    "primary_category": "driver",
+    "base_hardware_pct": 20,
+    "title": {
+      "fa": "خطای سطح دسترسی حافظه در درایور",
+      "en": "Driver IRQL Not Less or Equal"
+    },
+    "summary": {
+      "fa": "درایور معرفی‌شده در گزارش تلاش کرد در سطح اجرای غیرمجاز به حافظه دسترسی پیدا کند.",
+      "en": "A kernel driver attempted to access pageable memory at an elevated IRQL."
+    },
+    "steps": {
+      "fa": [
+        "ماژول درایور درگیر (مثل کارت شبکه یا گرافیک) را آپدیت یا به نسخه پایدار قبلی برگردانید.",
+        "تغییرات نرم‌افزاری ۷۲ ساعت قبل را از خط زمانی بررسی کنید."
+      ],
+      "en": [
+        "Update or roll back the specific driver module cited in IT/Debug details.",
+        "Check recent driver/software changes within the last 72 hours."
+      ]
+    }
+  },
+  {
+    "code": "0x000000EF",
+    "code_num": 239,
+    "name": "CRITICAL_PROCESS_DIED",
+    "primary_category": "software",
+    "base_hardware_pct": 35,
+    "title": {
+      "fa": "توقف ناگهانی یکی از پردازش‌های حیاتی ویندوز",
+      "en": "Critical Windows Process Died"
+    },
+    "summary": {
+      "fa": "یکی از سرویس‌های اصلی سیستم‌عامل متوقف شد؛ می‌تواند از آسیب فایل‌های سیستمی یا ناپایداری SSD باشد.",
+      "en": "A critical OS process terminated unexpectedly — often due to corrupted system files or OS drive disconnects."
+    },
+    "steps": {
+      "fa": [
+        "سلامت SSD/دیسک و کابل SATA یا اسلات NVMe را بررسی کنید.",
+        "در صورت نیاز می‌توانید با راهنمای مایکروسافت سلامت فایل‌های ویندوز (DISM / SFC) را به‌صورت دستی بررسی کنید.",
+        "اگر پس از آپدیت ویندوز رخ داده، آخرین KB نصب‌شده را بررسی کنید."
+      ],
+      "en": [
+        "Check SSD health, SMART media errors, and SATA/NVMe seating.",
+        "Manually verify OS file integrity using Microsoft's built-in DISM / SFC guidance if desired.",
+        "Cross-check the crash date with recent Windows Updates."
+      ]
+    }
+  },
+  {
+    "code": "0x00000116",
+    "code_num": 278,
+    "name": "VIDEO_TDR_FAILURE",
+    "primary_category": "driver",
+    "base_hardware_pct": 18,
+    "title": {
+      "fa": "پاسخ ندادن درایور کارت گرافیک (TDR)",
+      "en": "Graphics Driver Reset Timeout (VIDEO_TDR_FAILURE)"
+    },
+    "summary": {
+      "fa": "درایور گرافیک (nvlddmkm / amdkmdag / igdkmd) در زمان مشخص پاسخ نداد و ویندوز نتوانست آن را ریست کند.",
+      "en": "The GPU driver stopped responding and Windows failed to recover it via TDR."
+    },
+    "steps": {
+      "fa": [
+        "درایور گرافیک را به نسخه پایدار قبلی (Roll Back) برگردانید یا Clean Install انجام دهید.",
+        "اگر اورکلاک یا Undervolt روی GPU فعال است، موقتاً به حالت پیش‌فرض برگردانید.",
+        "دمای GPU و گردش هوای کیس را بررسی کنید تا زیر ۸۳ درجه بماند."
+      ],
+      "en": [
+        "Roll back the GPU driver or perform a Clean Install of a verified stable version.",
+        "Temporarily revert any GPU overclock or undervolt settings to stock.",
+        "Inspect airflow and GPU fans so peak temperature stays under 83°C."
+      ]
+    }
+  },
+  {
+    "code": "0x00000124",
+    "code_num": 292,
+    "name": "WHEA_UNCORRECTABLE_ERROR",
+    "primary_category": "hardware",
+    "base_hardware_pct": 85,
+    "title": {
+      "fa": "خطای سخت‌افزاری غیرقابل‌اصلاح (WHEA)",
+      "en": "Uncorrectable Hardware Error (WHEA)"
+    },
+    "summary": {
+      "fa": "پردازنده یا یکی از اجزای سخت‌افزاری (CPU / RAM / PCIe / پاور / دما) خطای سخت‌افزاری جدی گزارش کرده است.",
+      "en": "Hardware (CPU, RAM, PCIe bus, thermal limit, or PSU) reported an uncorrectable machine-check error."
+    },
+    "steps": {
+      "fa": [
+        "تمام اورکلاک‌ها، XMP/EXPO و Undervoltها را در BIOS موقتاً به پیش‌فرض برگردانید.",
+        "گردوغبار خنک‌کننده CPU و کابل‌های برق مادربرد/پردازنده را بررسی کنید.",
+        "در صورت تکرار، پاور و رم را با متخصص سخت‌افزار تست کنید."
+      ],
+      "en": [
+        "Reset BIOS overclocks, XMP/EXPO, and undervolting to factory defaults.",
+        "Inspect CPU cooling dust and power connectors on motherboard/CPU.",
+        "If it repeats, have PSU rails and RAM professionally tested."
+      ]
+    }
+  },
+  {
+    "code": "0x00000133",
+    "code_num": 307,
+    "name": "DPC_WATCHDOG_VIOLATION",
+    "primary_category": "driver",
+    "base_hardware_pct": 28,
+    "title": {
+      "fa": "گیر کردن طولانی یک درایور یا SSD",
+      "en": "DPC Watchdog Violation (Driver / Storage Stall)"
+    },
+    "summary": {
+      "fa": "یک درایور سطح پایین یا کنترلر SSD بیش از حد مجاز پردازنده را منتظر نگه داشت و سیستم فریز شد.",
+      "en": "A kernel driver or storage controller stalled at high priority for too long, freezing the PC."
+    },
+    "steps": {
+      "fa": [
+        "درایور کنترلر NVMe/SATA، گرافیک و شبکه را بررسی و به نسخه پایدار آپدیت کنید.",
+        "در تب سخت‌افزار سلامت SMART و فریمور SSD را چک کنید."
+      ],
+      "en": [
+        "Update NVMe/SATA controller, GPU, and NIC drivers to stable OEM builds.",
+        "Verify SSD SMART health and consider checking vendor firmware tools."
+      ]
+    }
+  },
+  {
+    "code": "0x00000139",
+    "code_num": 313,
+    "name": "KERNEL_SECURITY_CHECK_FAILURE",
+    "primary_category": "driver",
+    "base_hardware_pct": 30,
+    "title": {
+      "fa": "خطای امنیت و یکپارچگی ساختار داده در هسته",
+      "en": "Kernel Security Check Failure"
+    },
+    "summary": {
+      "fa": "خرابی داده در حافظه هسته تشخیص داده شد؛ معمولاً به دلیل درایور ناسازگار یا خطای RAM رخ می‌دهد.",
+      "en": "Windows detected corrupted kernel data structures, typically due to an incompatible driver or RAM error."
+    },
+    "steps": {
+      "fa": [
+        "درایورهای قدیمی یا بدون امضا را در تب درایورها بررسی کنید.",
+        "یک‌بار تست حافظه RAM را اجرا کنید."
+      ],
+      "en": [
+        "Review outdated or unsigned drivers in the Drivers tab.",
+        "Run Windows Memory Diagnostic once to check RAM health."
+      ]
+    }
+  },
+  {
+    "code": "0x00000154",
+    "code_num": 340,
+    "name": "UNEXPECTED_STORE_EXCEPTION",
+    "primary_category": "hardware",
+    "base_hardware_pct": 68,
+    "title": {
+      "fa": "خطای غیرمنتظره خواندن/نوشتن حافظه یا دیسک",
+      "en": "Unexpected Store Exception (Storage / RAM)"
+    },
+    "summary": {
+      "fa": "بخش حافظه فشرده یا دیسک سیستم در پاسخ‌دهی دچار خطا شد. اغلب نشانه مشکل SSD/HDD یا کابل آن است.",
+      "en": "The kernel memory store failed to retrieve data, strongly correlated with failing SSD/HDD or loose cables."
+    },
+    "steps": {
+      "fa": [
+        "از اطلاعات مهم خود همین حالا بکاپ بگیرید و سلامت SMART را در تب سخت‌افزار ببینید.",
+        "کابل SATA یا اتصال اسلات NVMe را بررسی کنید."
+      ],
+      "en": [
+        "Back up critical files first and inspect SMART health in Hardware.",
+        "Verify SATA cable or NVMe M.2 seating."
+      ]
+    }
+  }
+]

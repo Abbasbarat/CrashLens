@@ -1,0 +1,168 @@
+[
+  {
+    "id": "WIN-HW-WHEA-0018",
+    "category": "hardware",
+    "severity": "critical",
+    "providers": ["Microsoft-Windows-WHEA-Logger"],
+    "event_ids": [18, 19, 20, 47],
+    "hardware_pct": 76,
+    "secondary_category": "driver",
+    "title": {
+      "fa": "خطای سخت‌افزاری پردازنده یا تغذیه (WHEA)",
+      "en": "Hardware CPU / Power Stability Error (WHEA)"
+    },
+    "summary": {
+      "fa": "خاموشی یا خطای سخت‌افزاری داخلی پردازنده/تغذیه ثبت شده است.",
+      "en": "A hardware machine-check error was logged by the processor, memory controller, or PCIe bus."
+    },
+    "steps": {
+      "fa": [
+        "تنظیمات BIOS مثل XMP/EXPO، اورکلاک یا Curve Optimizer را موقتاً به حالت Default برگردانید.",
+        "یک‌بار Windows Memory Diagnostic را اجرا کنید.",
+        "در صورت تکرار، سلامت پاور و اتصالات برق CPU/مادربرد را بررسی کنید."
+      ],
+      "en": [
+        "Reset BIOS tweaks (XMP/EXPO, overclock, undervolt) to defaults to test stability.",
+        "Run Windows Memory Diagnostic once.",
+        "If WHEA events repeat, have PSU rails and CPU power cables inspected."
+      ]
+    }
+  },
+  {
+    "id": "WIN-DRV-TDR-4101",
+    "category": "driver",
+    "severity": "warning",
+    "providers": ["Display"],
+    "event_ids": [4101],
+    "hardware_pct": 20,
+    "secondary_category": "hardware",
+    "title": {
+      "fa": "توقف کوتاه و ریست درایور گرافیک (TDR)",
+      "en": "Display Driver Stopped Responding and Recovered"
+    },
+    "summary": {
+      "fa": "درایور کارت گرافیک لحظه‌ای گیر کرد ولی ویندوز توانست بدون ری‌استارت آن را برگرداند.",
+      "en": "The GPU driver froze briefly and Windows recovered it without crashing the PC."
+    },
+    "steps": {
+      "fa": [
+        "درایور گرافیک را به نسخه پایدار آپدیت یا Roll Back کنید.",
+        "دمای GPU را هنگام بار سنگین زیر نظر بگیرید."
+      ],
+      "en": [
+        "Update or roll back the GPU driver to a verified stable release.",
+        "Watch GPU temperatures under heavy load."
+      ]
+    }
+  },
+  {
+    "id": "WIN-SW-HANG-1002",
+    "category": "software",
+    "severity": "warning",
+    "providers": ["Application Hang"],
+    "event_ids": [1002],
+    "hardware_pct": 15,
+    "secondary_category": "hardware",
+    "title": {
+      "fa": "هنگ و پاسخ ندادن موقت برنامه",
+      "en": "Application Hang / Temporary Freeze"
+    },
+    "summary": {
+      "fa": "یکی از برنامه‌های کاربر برای چند ثانیه متوقف شد.",
+      "en": "A user-mode application stopped responding to Windows messages."
+    },
+    "steps": {
+      "fa": [
+        "از تب عملکرد، برنامه‌های استارتاپ پرمصرف و صف دیسک را بررسی کنید.",
+        "اگر برنامه خاصی مداوم هنگ می‌کند، آن را آپدیت یا دوباره نصب کنید."
+      ],
+      "en": [
+        "Review high-impact startup apps and disk queue peaks in Performance.",
+        "If one specific app hangs repeatedly, update or reinstall it."
+      ]
+    }
+  },
+  {
+    "id": "WIN-SW-CRASH-1000",
+    "category": "software",
+    "severity": "warning",
+    "providers": ["Application Error"],
+    "event_ids": [1000],
+    "hardware_pct": 10,
+    "secondary_category": "driver",
+    "title": {
+      "fa": "بسته شدن ناگهانی برنامه (AppCrash)",
+      "en": "Unexpected Application Crash"
+    },
+    "summary": {
+      "fa": "یک برنامه به‌علت خطای داخلی یا فایل ماژول خراب بسته شد.",
+      "en": "An application terminated unexpectedly due to a faulting module or runtime exception."
+    },
+    "steps": {
+      "fa": [
+        "نام برنامه و فایل ماژول را در نمای تخصصی ببینید و همان برنامه را آپدیت یا Repair کنید.",
+        "اگر این کرش هم‌زمان با چند برنامه مختلف رخ می‌دهد، سلامت RAM را بررسی کنید."
+      ],
+      "en": [
+        "Inspect the faulting module name in IT/Debug view and update or repair the app.",
+        "If multiple unrelated apps crash, run a memory diagnostic test."
+      ]
+    }
+  },
+  {
+    "id": "WIN-PWR-KP41-ALONE",
+    "category": "unknown",
+    "severity": "critical",
+    "providers": ["Microsoft-Windows-Kernel-Power"],
+    "event_ids": [41],
+    "hardware_pct": 50,
+    "secondary_category": "driver",
+    "title": {
+      "fa": "خاموشی یا ری‌استارت ناگهانی بدون Dump",
+      "en": "Unexpected Shutdown / Reboot (No Dump)"
+    },
+    "summary": {
+      "fa": "سیستم به‌شکل غیراستاندارد خاموش یا ری‌استارت شده اما شواهد کافی (Dump یا WHEA) ثبت نشده است. به‌تنهایی به معنی خرابی پاور نیست.",
+      "en": "Windows booted after an unclean shutdown with no matching minidump or WHEA error. Kernel-Power 41 alone does not prove PSU failure."
+    },
+    "steps": {
+      "fa": [
+        "داده‌های ۶۰ ثانیه Flight Recorder را بررسی کنید تا ببینید دما یا مصرف RAM/Disk پرش داشته است یا نه.",
+        "مطمئن شوید گزینه تولید Minidump در ویندوز فعال است تا در رخداد بعدی علت دقیق ثبت شود.",
+        "درایورها و کابل برق را بررسی کنید و در صورت تکرار به سراغ تست RAM/PSU بروید."
+      ],
+      "en": [
+        "Review the 60s Flight Recorder chart for thermal, RAM, or disk saturation spikes.",
+        "Confirm Windows Small Memory Dump (256 KB) is enabled so future crashes leave clues.",
+        "Check power cabling and drivers; if recurring, test RAM and PSU."
+      ]
+    }
+  },
+  {
+    "id": "WIN-DISK-IO-RESET",
+    "category": "hardware",
+    "severity": "warning",
+    "providers": ["stornvme", "storahci", "iaStorAC", "disk", "Ntfs", "Microsoft-Windows-Ntfs"],
+    "event_ids": [7, 50, 51, 55, 129, 137, 140, 153],
+    "hardware_pct": 68,
+    "secondary_category": "driver",
+    "title": {
+      "fa": "تأخیر یا ریست در پاسخ‌دهی دیسک / SSD",
+      "en": "Storage Reset, NTFS Warning, or I/O Timeout"
+    },
+    "summary": {
+      "fa": "کنترلر دیسک، فایل‌سیستم NTFS یا SSD در پاسخ‌دهی مکث یا خطا ثبت کرد که می‌تواند باعث فریز سیستم شود.",
+      "en": "The storage controller, NTFS, or SSD logged a timeout, reset, or media error that can cause freezes."
+    },
+    "steps": {
+      "fa": [
+        "وضعیت SMART و دمای SSD را در تب سخت‌افزار کنترل کنید و از فایل‌های مهم بکاپ بگیرید.",
+        "کابل SATA یا اتصال اسلات NVMe را بررسی کنید."
+      ],
+      "en": [
+        "Check SSD SMART health & temperature in Hardware and keep backups current.",
+        "Verify SATA cable or NVMe M.2 seating."
+      ]
+    }
+  }
+]
