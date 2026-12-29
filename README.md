@@ -4,7 +4,15 @@
 
 A **local-first, safe, bilingual (Persian RTL / English LTR)** Windows 10/11 desktop utility for crash root-cause diagnostics, disk SMART monitoring, driver auditing, Iran & global internet troubleshooting, and safe RAM/disk relief — with **zero kernel drivers**, **zero telemetry**, and **explicit user consent** before any repair.
 
-Releases: <https://github.com/Abbasbarat/CrashLens/releases>
+## دانلود مستقیم (بدون فایل ZIP) / Direct Download (No ZIP)
+
+| نسخه / Edition | فایل / File | کاربرد / Description | لینک مستقیم / Download |
+|---|---|---|---|
+| **نصاب ویندوز (Installer — پیشنهادی)** | `CrashLens-Setup.exe` | نصب‌کننده تک‌فایل (شامل برنامه + سرویس پس‌زمینه) | **[دانلود CrashLens-Setup.exe](https://github.com/Abbasbarat/CrashLens/releases/latest/download/CrashLens-Setup.exe)** |
+| **نسخه پرتابل (Portable)** | `CrashLens-Portable.exe` | تک‌فایل اجرایی بدون نیاز به نصب | **[دانلود CrashLens-Portable.exe](https://github.com/Abbasbarat/CrashLens/releases/latest/download/CrashLens-Portable.exe)** |
+
+> **نکته:** نیازی به دانلود فایل‌های `Source code (zip)` یا `Source code (tar.gz)` نیست (GitHub این دو گزینه را همیشه خودکار پایین هر Release نمایش می‌دهد). فقط یکی از دو فایل `.exe` بالا را دانلود و اجرا کنید.
+> تمام نسخه‌ها: <https://github.com/Abbasbarat/CrashLens/releases/latest>
 
 ---
 

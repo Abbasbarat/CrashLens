@@ -1,0 +1,123 @@
+name: Build & Publish Windows Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing or new release tag (e.g. v1.7.0)"
+        required: true
+        default: "v1.7.0"
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: "apps/desktop/package-lock.json"
+
+      - name: Setup Rust stable
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Cargo dependencies
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            .
+            apps/desktop/src-tauri
+
+      - name: Install frontend dependencies
+        working-directory: apps/desktop
+        run: npm ci
+
+      - name: Run Rust workspace unit tests
+        run: cargo test --workspace
+
+      - name: Build background service binary
+        run: |
+          cargo build --release --bin crashlens-svc
+          New-Item -ItemType Directory -Force -Path "apps\desktop\src-tauri\binaries" | Out-Null
+          Copy-Item -Force "target\release\crashlens-svc.exe" "apps\desktop\src-tauri\binaries\crashlens-svc-x86_64-pc-windows-msvc.exe"
+
+      - name: Build frontend assets
+        working-directory: apps/desktop
+        run: npm run build
+
+      - name: Run Tauri shell & updater tests
+        working-directory: apps/desktop/src-tauri
+        run: cargo test
+
+      - name: Build desktop app and NSIS installer
+        working-directory: apps/desktop
+        run: npm run tauri -- build --bundles nsis
+
+      - name: Stage Installer and Portable executables
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $outDir = "dist-release"
+          New-Item -ItemType Directory -Force -Path $outDir | Out-Null
+
+          $setupFile = Get-ChildItem -Path "apps\desktop\src-tauri\target\release\bundle\nsis" -Filter "*_x64-setup.exe" | Select-Object -First 1
+          if (-not $setupFile) { throw "NSIS setup executable not found." }
+          $portableFile = "apps\desktop\src-tauri\target\release\crashlens-desktop-shell.exe"
+          if (-not (Test-Path $portableFile)) { throw "Portable desktop executable not found." }
+
+          Copy-Item -Force $setupFile.FullName (Join-Path $outDir "CrashLens-Setup.exe")
+          Copy-Item -Force $portableFile (Join-Path $outDir "CrashLens-Portable.exe")
+
+          $sums = foreach ($name in @("CrashLens-Setup.exe", "CrashLens-Portable.exe")) {
+            $h = (Get-FileHash -Algorithm SHA256 -Path (Join-Path $outDir $name)).Hash
+            "$h  $name"
+          }
+          Set-Content -Path (Join-Path $outDir "SHA256SUMS.txt") -Value $sums -Encoding ascii
+          Get-Content (Join-Path $outDir "SHA256SUMS.txt")
+
+      - name: Upload assets to GitHub Release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT_TAG: ${{ github.event.inputs.tag != '' && github.event.inputs.tag || github.ref_name }}
+        run: |
+          $ErrorActionPreference = "Stop"
+          $tag = $env:EVENT_TAG
+          if (-not $tag -or $tag -notmatch '^v\d+\.\d+\.\d+') {
+            throw "Invalid release tag: $tag"
+          }
+          $exists = $false
+          gh release view $tag --repo "${{ github.repository }}" 2>$null | Out-Null
+          if ($LASTEXITCODE -eq 0) { $exists = $true }
+
+          $setupHash = (Get-FileHash -Algorithm SHA256 -Path "dist-release\CrashLens-Setup.exe").Hash
+          $portableHash = (Get-FileHash -Algorithm SHA256 -Path "dist-release\CrashLens-Portable.exe").Hash
+          $notes = @"
+          ### دانلود مستقیم / Direct Download (No ZIP)
+          - **Installer (نصاب — پیشنهادی):** ``CrashLens-Setup.exe`` *(single file, includes background service)*
+          - **Portable (نسخه پرتابل — بدون نیاز به نصب):** ``CrashLens-Portable.exe`` *(single standalone executable)*
+
+          > نیازی به دانلود ``Source code (zip)`` نیست؛ فقط یکی از دو فایل ``.exe`` بالا را دانلود و اجرا کنید.
+
+          ### SHA-256
+          - ``CrashLens-Setup.exe``: ``$setupHash``
+          - ``CrashLens-Portable.exe``: ``$portableHash``
+          "@
+
+          if ($exists) {
+            gh release upload $tag "dist-release\CrashLens-Setup.exe" "dist-release\CrashLens-Portable.exe" "dist-release\SHA256SUMS.txt" --repo "${{ github.repository }}" --clobber
+            gh release edit $tag --repo "${{ github.repository }}" --notes $notes
+          } else {
+            gh release create $tag "dist-release\CrashLens-Setup.exe" "dist-release\CrashLens-Portable.exe" "dist-release\SHA256SUMS.txt" --repo "${{ github.repository }}" --title "CrashLens $tag" --notes $notes
+          }
